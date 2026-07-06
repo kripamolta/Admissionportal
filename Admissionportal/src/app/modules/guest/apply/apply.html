@@ -1,0 +1,136 @@
+<div class="container-fluid mt-4 px-5">
+  <div class="card shadow-lg border-0 rounded-3">
+
+    <!-- Header -->
+    <div class="btn btn-success px-4">
+      <h4 class="mb-0">SIGN UP</h4>
+    </div>
+
+    <div class="card-body">
+
+      <!-- FORM -->
+      <form [formGroup]="studentForm" (ngSubmit)="onSubmit()">
+
+        <div class="row g-3">
+
+          <!-- First Name -->
+          <div class="col-md-4">
+            <label class="form-label">First Name</label>
+            <input type="text"
+                   class="form-control"
+                   formControlName="firstName">
+          </div>
+
+          <!-- Middle Name -->
+          <div class="col-md-4">
+            <label class="form-label">Middle Name</label>
+            <input type="text"
+                   class="form-control"
+                   formControlName="middleName">
+          </div>
+
+          <!-- Last Name -->
+          <div class="col-md-4">
+            <label class="form-label">Last Name</label>
+            <input type="text"
+                   class="form-control"
+                   formControlName="lastName">
+          </div>
+
+          <!-- Gender -->
+          <div class="col-md-6">
+            <label class="form-label">Gender</label>
+
+            <select class="form-select"
+                    formControlName="gender">
+
+              <option value="">Select Gender</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+
+            </select>
+          </div>
+
+          <!-- DOB -->
+          <div class="col-md-6">
+            <label class="form-label">Date Of Birth</label>
+
+            <input type="date"
+                   class="form-control"
+                   formControlName="dob">
+          </div>
+
+
+          <!-- Email -->
+<div class="col-md-6">
+
+  <label class="form-label">
+    Email
+  </label>
+
+  <input type="email"
+         class="form-control"
+         formControlName="emailId">
+
+</div>
+
+<!-- Password -->
+<div class="col-md-6">
+
+  <label class="form-label">
+    Password
+  </label>
+
+  <input type="password"
+         class="form-control"
+         formControlName="password">
+
+</div>
+         <div class="col-md-6">
+  <label class="form-label">Role</label>
+
+  <select class="form-select"
+          formControlName="role">
+
+    <option value="">Select Role</option>
+
+    <option value="Candidate">
+      Candidate
+    </option>
+
+    <option value="Interviewer">
+      Interviewer
+    </option>
+
+    <option value="Admin">
+      Admin
+    </option>
+
+  </select>
+</div>
+        
+          
+        </div>
+
+        <!-- Button -->
+        <div class="text-center mt-4">
+
+          <button type="submit"
+                  class="btn btn-success px-4">
+
+            <i class="bi bi-save"></i>
+            Save
+
+          </button>
+
+        </div>
+
+      </form>
+
+
+      
+
+    </div>
+  </div>
+</div>

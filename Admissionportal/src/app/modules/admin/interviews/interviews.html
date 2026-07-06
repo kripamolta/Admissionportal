@@ -1,0 +1,88 @@
+
+<div class="container-fluid mt-4 px-5">
+  <div class="card shadow-lg border-0 rounded-3">
+
+    <!-- Header -->
+    <div class="card-header bg-primary text-white text-center">
+      <h4 class="mb-0">Interviewer Data</h4>
+    </div>
+
+    <div class="card-body">
+
+      <!-- FORM -->
+      <form [formGroup]="interviewerForm" (ngSubmit)="onSubmit()">
+
+        <div class="row g-3">
+
+          <div class="col-md-6">
+            <label class="form-label"> Name</label>
+            <input type="text" class="form-control" formControlName="name">
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">ContactNumber</label>
+            <input type="text" class="form-control" formControlName="contactNumber">
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Remarks</label>
+            <input type="text" class="form-control" formControlName="remarks">
+          </div>
+
+          
+
+        <!-- Button -->
+        <div class="text-center mt-4">
+          <button type="submit" class="btn btn-success px-4">
+            <i class="bi bi-save"></i> Submit
+          </button>
+        </div>
+ </div>
+      </form>
+
+      
+
+      
+      <!-- TABLE -->
+      <hr class="my-4">
+
+      <h4 class="mb-3">Interviewer List</h4>
+
+      <div class="table-responsive">
+        <table class="table table-bordered table-hover align-middle">
+
+          <thead class="table-dark text-center">
+            <tr>
+             
+              <th> Name</th>
+              <th>Contact number</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let c of interviewersData">
+              
+              <td>{{c.name}}</td>
+              <td>{{c.contactNumber}}</td>
+
+              <td class="text-center">
+                <button class="btn btn-sm btn-warning me-2"
+                        (click)="editCourse(c)">
+                  Edit
+                </button>
+
+                <button class="btn btn-sm btn-danger"
+                        (click)="deleteCourse(c.InterviwerId)">
+                  Delete
+                </button>
+              </td>
+            </tr>
+          </tbody>
+
+        </table>
+      
+
+   
+  </div>
+</div>

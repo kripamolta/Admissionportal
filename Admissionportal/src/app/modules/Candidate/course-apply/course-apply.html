@@ -1,0 +1,147 @@
+<div class="container mt-4">
+
+  <div class="card shadow p-4">
+
+    <h2 class="text-center mb-4">
+      Course Application Form
+    </h2>
+
+    <form [formGroup]="applyForm" (ngSubmit)="onSubmit()">
+
+      <!-- Personal Details -->
+      <div class="mb-4">
+
+        <h4 class="mb-3 text-primary">
+          Personal Details
+        </h4>
+
+        <div class="row">
+
+          <div class="col-md-4 mb-3">
+            <label class="form-label">First Name</label>
+            <input type="text" class="form-control" formControlName="firstName"  readonly>
+         
+          </div>
+
+          <div class="col-md-4 mb-3">
+            <label class="form-label">Middle Name</label>
+            <input type="text" class="form-control" formControlName="middleName" readonly>
+          </div>
+
+          <div class="col-md-4 mb-3">
+            <label class="form-label">Last Name</label>
+            <input type="text" class="form-control" formControlName="lastName" readonly>
+          </div>
+
+          <div class="col-md-4 mb-3">
+            <label class="form-label">Gender</label>
+
+            <select class="form-select" formControlName="gender">
+              <option value="">Select Gender</option>
+              <option>Male</option>
+              <option>Female</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+         
+         
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Phone Number</label>
+            <input type="text" class="form-control" formControlName="phone">
+          </div>
+
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Address</label>
+            <textarea rows="2" class="form-control" formControlName="address"></textarea>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Academic Details -->
+      <div class="mb-4">
+
+        <h4 class="mb-3 text-success">
+          Academic Details
+        </h4>
+
+        <div class="row">
+
+          <div class="col-md-4 mb-3">
+            <label class="form-label">Highest Qualification</label>
+
+            <select class="form-select" formControlName="qualification">
+              <option value="">Select Qualification</option>
+              <option>Plus Two</option>
+              <option>Diploma</option>
+              <option>UG Degree</option>
+              <option>PG Degree</option>
+            </select>
+          </div>
+
+          <div class="col-md-4 mb-3">
+            <label class="form-label">College / School Name</label>
+            <input type="text" class="form-control" formControlName="institution">
+          </div>
+
+          <div class="col-md-4 mb-3">
+            <label class="form-label">University / Board</label>
+            <input type="text" class="form-control" formControlName="board">
+          </div>
+
+          <div class="col-md-4 mb-3">
+            <label class="form-label">Year of Passing</label>
+            <input type="number" class="form-control" formControlName="passingYear">
+          </div>
+
+          <div class="col-md-4 mb-3">
+            <label class="form-label">Percentage / CGPA</label>
+            <input type="text" class="form-control" formControlName="percentage">
+          </div>
+
+         <div class="col-md-4 mb-3">
+
+  <label class="form-label">
+    Course Applying For
+  </label>
+
+  <select class="form-select" formControlName="course">
+
+    <option value="">
+      Select Course
+    </option>
+
+    <option *ngFor="let item of coursesdata"
+            [value]="item.courseName">
+
+      {{ item.courseName }}
+
+    </option>
+
+  </select>
+
+</div>
+
+          <div class="col-md-12 mb-3">
+            <label class="form-label">Skills</label>
+            <textarea rows="3" class="form-control" formControlName="skills"></textarea>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- Submit Button -->
+      <div class="text-center">
+        <button type="submit" class="btn btn-primary px-5">
+          Submit Application
+        </button>
+      </div>
+
+    </form>
+
+  </div>
+
+</div>

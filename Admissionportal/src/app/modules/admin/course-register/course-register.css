@@ -1,0 +1,20 @@
+
+.card {
+  padding: 20px;  
+  min-height: 600px;    /* reduce padding */
+}
+.form-control {
+  height: 35px;
+  font-size: 14px;
+}
+
+textarea.form-control {
+  height: auto;
+}
+.container {
+  max-width: 1100px;
+  margin: auto;
+}
+.content {
+  overflow-y: auto;
+}

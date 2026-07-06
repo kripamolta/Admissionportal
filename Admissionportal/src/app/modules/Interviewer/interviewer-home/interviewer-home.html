@@ -1,0 +1,132 @@
+<div class="container mt-4">
+
+  <div class="card shadow p-4">
+
+    <h3 class="mb-4 text-center text-primary">
+      Applied Candidates
+    </h3>
+
+    <table class="table table-bordered table-hover align-middle">
+
+      <thead class="table-dark">
+
+        <tr>
+
+          <th>#</th>
+          <th>First Name</th>
+          <th>Gender</th>
+          <th>Phone</th>
+          <th>Qualification</th>
+          <th>Course</th>
+          <th>Status</th>
+          <th>Marks</th>
+          <th>Remarks</th>
+          <th>Action</th>
+
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let item of applicationData; let i = index">
+
+          <td>{{ i + 1 }}</td>
+
+          <td>{{ item.candidate?.firstName }}</td>
+
+          <td>{{ item.candidate?.gender }}</td>
+
+          <td>{{ item.phone }}</td>
+
+          <td>{{ item.qualification }}</td>
+
+          <td>{{ item.course }}</td>
+
+          <!-- STATUS -->
+          <td>
+
+            <select
+              class="form-select form-select-sm"
+              [(ngModel)]="item.status"
+              
+              
+                [disabled]="
+      item.status == 'Accepted' ||
+      item.status == 'Rejected' ||
+      item.status == 'Waitlisted'
+    ">
+
+              
+ <!-- DEFAULT -->
+    <option value="Applied">
+      Select Status
+    </option>
+              <option value="Under Review">
+                Under Review
+              </option>
+
+              <option value="Interviewed">
+                Interviewed
+              </option>
+               <option value="Accepted">
+      Accepted
+    </option>
+
+    <option value="Rejected">
+      Rejected
+    </option>
+
+
+            </select>
+
+          </td>
+
+          <!-- MARKS -->
+          <td>
+
+            <input
+              type="number"
+              class="form-control form-control-sm"
+              [(ngModel)]="item.marks"
+              [disabled]="item.status != 'Interviewed'"
+              placeholder="Marks">
+
+          </td>
+
+          <!-- REMARKS -->
+          <td>
+
+            <textarea
+              class="form-control form-control-sm"
+              rows="2"
+              [(ngModel)]="item.remarks"
+              [disabled]="item.status != 'Interviewed'"
+              placeholder="Remarks">
+
+            </textarea>
+
+          </td>
+
+          <!-- SAVE BUTTON -->
+          <td>
+
+            <button
+              class="btn btn-success btn-sm"
+              (click)="saveInterview(item)">
+
+              Save
+
+            </button>
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

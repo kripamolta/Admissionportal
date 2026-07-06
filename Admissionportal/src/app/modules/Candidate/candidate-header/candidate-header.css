@@ -1,0 +1,33 @@
+.candidate-header {
+
+  background-color: #0f172a;
+  color: white;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 15px 30px;
+}
+
+.candidate-header ul {
+
+  display: flex;
+  gap: 20px;
+
+  list-style: none;
+
+  margin: 0;
+  padding: 0;
+}
+
+.candidate-header a {
+
+  color: white;
+  text-decoration: none;
+}
+
+.candidate-header a:hover {
+
+  color: #38bdf8;
+}
