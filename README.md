@@ -1,0 +1,2 @@
+# Admissionportal
+school managment system
